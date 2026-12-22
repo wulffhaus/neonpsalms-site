@@ -126,37 +126,80 @@
         stroke-width: 3.2;
         stroke-linecap: round;
         opacity: 0.92;
+        animation: ring-hue 12s ease-in-out infinite;
+      }
+      @keyframes ring-hue {
+        0%, 100% { stroke: #9a6bff; }
+        50% { stroke: #b18cff; }
+      }
+      .mote {
+        fill: #eadcff;
+        filter: blur(1px);
+        opacity: 0;
+        animation: mote-twinkle 6s ease-in-out infinite;
+      }
+      @keyframes mote-twinkle {
+        0%, 100% { opacity: 0; }
+        50% { opacity: 0.7; }
       }
       .ring-trail {
         fill: none;
         stroke: #c4a6ff;
         stroke-width: 3.2;
         stroke-linecap: round;
-        opacity: 0.22;
-        stroke-dasharray: 30 70;
-        animation: ring-travel 6.5s linear infinite;
-        animation-delay: -0.4s;
+        opacity: 0.16;
+        filter: blur(3px);
+        stroke-dasharray: 46 54;
+        animation: ring-travel 11s linear infinite;
+        animation-delay: -0.8s;
       }
       .ring-flow-blur {
         fill: none;
         stroke: #b794ff;
-        stroke-width: 10;
+        stroke-width: 12;
         stroke-linecap: round;
-        opacity: 0.45;
-        filter: blur(5px);
-        stroke-dasharray: 15 85;
-        animation: ring-travel 6.5s linear infinite;
+        opacity: 0.5;
+        filter: blur(7px);
+        stroke-dasharray: 38 62;
+        animation: ring-travel 11s linear infinite, ring-bloom 5.5s ease-in-out infinite;
+      }
+      @keyframes ring-bloom {
+        0%, 100% { opacity: 0.38; }
+        50% { opacity: 0.58; }
       }
       .ring-flow {
         fill: none;
-        stroke: #f2ebff;
-        stroke-width: 3.2;
+        stroke: #efe9ff;
+        stroke-width: 4.5;
         stroke-linecap: round;
+        opacity: 0.85;
+        filter: blur(2.5px);
         stroke-dasharray: 15 85;
-        animation: ring-travel 6.5s linear infinite;
+        animation: ring-travel 11s linear infinite;
+        animation-delay: -2.53s;
       }
       @keyframes ring-travel {
         to { stroke-dashoffset: -100; }
+      }
+      .window-glow {
+        position: absolute;
+        top: 3%;
+        right: 1%;
+        width: 31%;
+        height: 64%;
+        background: radial-gradient(ellipse at center, rgba(190, 205, 255, 0.16) 0%, rgba(160, 180, 255, 0.07) 55%, transparent 75%);
+        filter: blur(10px);
+        mix-blend-mode: screen;
+        opacity: 0.25;
+        pointer-events: none;
+        animation: window-breathe 9.5s ease-in-out infinite;
+      }
+      @keyframes window-breathe {
+        0%, 100% { opacity: 0.22; }
+        30% { opacity: 0.3; }
+        48% { opacity: 0.85; }
+        62% { opacity: 0.55; }
+        80% { opacity: 0.28; }
       }
       .hero-scrim {
         position: absolute;
@@ -473,7 +516,8 @@
 
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .ring-trail, .ring-flow-blur, .ring-flow { display: none; }
+        .ring-trail, .ring-flow-blur, .ring-flow, .mote, .window-glow { display: none; }
+        .ring-base { animation: none; }
       }
       @media (max-width: 640px) {
         .tracks { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
@@ -499,11 +543,16 @@
           height="1080"
         />
         <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="window-glow" aria-hidden="true"></div>
         <div class="hero-lockup" aria-hidden="true">
           <div class="hero-ring">
             <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
               <path class="ring-tube" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
               <path class="ring-base" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
+              <circle class="mote" cx="21" cy="71" r="2.2" style="animation-duration: 7s; animation-delay: -2s" />
+              <circle class="mote" cx="71" cy="21" r="1.8" style="animation-duration: 5.5s; animation-delay: -4s" />
+              <circle class="mote" cx="142" cy="27" r="1.7" style="animation-duration: 6.5s; animation-delay: -1s" />
+              <circle class="mote" cx="179" cy="71" r="2.4" style="animation-duration: 8s; animation-delay: -5.5s" />
               <path class="ring-trail" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
               <path class="ring-flow-blur" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
               <path class="ring-flow" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
