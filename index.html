@@ -790,8 +790,9 @@
           if (Math.random() < 0.55) {
             var paths = boltPath();
             svg.innerHTML = paths.map(function (d, i) {
-              return "<path d="" + d + "" fill="none" stroke="rgba(170,200,255,0.3)" stroke-width="" + (i ? 1.6 : 2.5) + "" stroke-linejoin="round" vector-effect="non-scaling-stroke" />" +
-                "<path d="" + d + "" fill="none" stroke="#f4f8ff" stroke-width="" + (i ? 0.5 : 0.95) + "" stroke-linejoin="round" vector-effect="non-scaling-stroke" />";
+              var outer = '<path d="' + d + '" fill="none" stroke="rgba(170,200,255,0.3)" stroke-width="' + (i ? 1.6 : 2.5) + '" stroke-linejoin="round" vector-effect="non-scaling-stroke" />';
+              var core = '<path d="' + d + '" fill="none" stroke="#f4f8ff" stroke-width="' + (i ? 0.5 : 0.95) + '" stroke-linejoin="round" vector-effect="non-scaling-stroke" />';
+              return outer + core;
             }).join("");
             var w = rand(18, 30);
             svg.style.left = (x - w / 2) + "%";
