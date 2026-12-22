@@ -116,21 +116,21 @@
       .ring-tube {
         fill: none;
         stroke: #7c3aed;
-        stroke-width: 8;
+        stroke-width: 9;
         stroke-linecap: round;
-        opacity: 0.18;
+        opacity: 0.3;
       }
       .ring-base {
         fill: none;
-        stroke: #9a6bff;
-        stroke-width: 3.2;
+        stroke: #9d5cff;
+        stroke-width: 4;
         stroke-linecap: round;
-        opacity: 0.92;
+        opacity: 1;
         animation: ring-hue 12s ease-in-out infinite;
       }
       @keyframes ring-hue {
-        0%, 100% { stroke: #9a6bff; }
-        50% { stroke: #b18cff; }
+        0%, 100% { stroke: #9d5cff; }
+        50% { stroke: #c084fc; }
       }
       .mote {
         fill: #eadcff;
@@ -142,18 +142,31 @@
         0%, 100% { opacity: 0; }
         50% { opacity: 0.7; }
       }
+      .ring-halo {
+        fill: none;
+        stroke: #7c3aed;
+        stroke-width: 24;
+        stroke-linecap: round;
+        opacity: 0.14;
+        filter: blur(18px);
+        animation: halo-breathe 6s ease-in-out infinite;
+      }
+      @keyframes halo-breathe {
+        0%, 100% { opacity: 0.1; }
+        50% { opacity: 0.22; }
+      }
       .ring-glow {
         fill: none;
-        stroke: #a678ff;
-        stroke-width: 10;
+        stroke: #b18cff;
+        stroke-width: 14;
         stroke-linecap: round;
-        opacity: 0.32;
-        filter: blur(9px);
+        opacity: 0.5;
+        filter: blur(11px);
         animation: glow-breathe 6s ease-in-out infinite;
       }
       @keyframes glow-breathe {
-        0%, 100% { opacity: 0.22; filter: blur(8px); }
-        50% { opacity: 0.55; filter: blur(13px); }
+        0%, 100% { opacity: 0.38; filter: blur(10px); }
+        50% { opacity: 0.78; filter: blur(16px); }
       }
       .window-storm {
         position: absolute;
@@ -510,8 +523,9 @@
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .mote, .window-storm { display: none; }
-        .ring-base, .ring-glow { animation: none; }
-        .ring-glow { opacity: 0.25; }
+        .ring-base, .ring-glow, .ring-halo { animation: none; }
+        .ring-glow { opacity: 0.5; }
+        .ring-halo { opacity: 0.14; }
       }
       @media (max-width: 640px) {
         .tracks { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
@@ -546,6 +560,7 @@
         <div class="hero-lockup" aria-hidden="true">
           <div class="hero-ring">
             <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <path class="ring-halo" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
               <path class="ring-glow" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
               <path class="ring-tube" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
               <path class="ring-base" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
