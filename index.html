@@ -97,14 +97,14 @@
       }
       .hero-ring {
         position: relative;
-        width: clamp(240px, 25.6vw, 490px);
+        width: clamp(180px, 19.2vw, 368px);
         aspect-ratio: 1;
         margin-inline: auto;
       }
       .hero-wordmark {
         margin: 1.1rem 0 0;
         font-family: var(--display);
-        font-size: clamp(2.2rem, 6.5vw, 3.9rem);
+        font-size: clamp(1.7rem, 4.9vw, 2.9rem);
         font-weight: 200;
         letter-spacing: 0.42em;
         text-indent: 0.42em;
@@ -142,44 +142,18 @@
         0%, 100% { opacity: 0; }
         50% { opacity: 0.7; }
       }
-      .ring-trail {
+      .ring-glow {
         fill: none;
-        stroke: #c4a6ff;
-        stroke-width: 3.2;
+        stroke: #a678ff;
+        stroke-width: 10;
         stroke-linecap: round;
-        opacity: 0.16;
-        filter: blur(3px);
-        stroke-dasharray: 46 54;
-        animation: ring-travel 11s linear infinite;
-        animation-delay: -0.8s;
+        opacity: 0.32;
+        filter: blur(9px);
+        animation: glow-breathe 7s ease-in-out infinite;
       }
-      .ring-flow-blur {
-        fill: none;
-        stroke: #b794ff;
-        stroke-width: 12;
-        stroke-linecap: round;
-        opacity: 0.5;
-        filter: blur(7px);
-        stroke-dasharray: 38 62;
-        animation: ring-travel 11s linear infinite, ring-bloom 5.5s ease-in-out infinite;
-      }
-      @keyframes ring-bloom {
-        0%, 100% { opacity: 0.38; }
-        50% { opacity: 0.58; }
-      }
-      .ring-flow {
-        fill: none;
-        stroke: #efe9ff;
-        stroke-width: 4.5;
-        stroke-linecap: round;
-        opacity: 0.85;
-        filter: blur(2.5px);
-        stroke-dasharray: 15 85;
-        animation: ring-travel 11s linear infinite;
-        animation-delay: -2.53s;
-      }
-      @keyframes ring-travel {
-        to { stroke-dashoffset: -100; }
+      @keyframes glow-breathe {
+        0%, 100% { opacity: 0.24; filter: blur(8px); }
+        50% { opacity: 0.42; filter: blur(11px); }
       }
       .window-glow {
         position: absolute;
@@ -192,14 +166,22 @@
         mix-blend-mode: screen;
         opacity: 0.25;
         pointer-events: none;
-        animation: window-breathe 11s ease-in-out infinite;
+        animation: window-flicker 7s ease-in-out infinite;
       }
-      @keyframes window-breathe {
-        0%, 100% { opacity: 0.22; }
-        30% { opacity: 0.3; }
-        48% { opacity: 1; }
-        62% { opacity: 0.55; }
-        80% { opacity: 0.28; }
+      @keyframes window-flicker {
+        0%, 100% { opacity: 0.18; }
+        5% { opacity: 0.5; }
+        8% { opacity: 0.24; }
+        13% { opacity: 0.62; }
+        17% { opacity: 0.3; }
+        25% { opacity: 0.2; }
+        40% { opacity: 0.72; }
+        45% { opacity: 0.38; }
+        51% { opacity: 0.92; }
+        56% { opacity: 0.44; }
+        69% { opacity: 0.22; }
+        83% { opacity: 0.55; }
+        87% { opacity: 0.3; }
       }
       .hero-scrim {
         position: absolute;
@@ -516,16 +498,17 @@
 
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .ring-trail, .ring-flow-blur, .ring-flow, .mote, .window-glow { display: none; }
-        .ring-base { animation: none; }
+        .mote, .window-glow { display: none; }
+        .ring-base, .ring-glow { animation: none; }
+        .ring-glow { opacity: 0.25; }
       }
       @media (max-width: 640px) {
         .tracks { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
         .tracks li { padding: 0.88rem 0.25rem; }
         .hero-actions .btn, .listen-links .btn { width: 100%; justify-content: center; }
         .hero-visual img.hero-bg { height: 68vh; min-height: 430px; object-position: 50% 40%; }
-        .hero-ring { width: min(260px, 66vw); }
-        .hero-wordmark { font-size: clamp(1.9rem, 9vw, 2.4rem); letter-spacing: 0.3em; text-indent: 0.3em; }
+        .hero-ring { width: min(195px, 50vw); }
+        .hero-wordmark { font-size: clamp(1.45rem, 6.8vw, 1.8rem); letter-spacing: 0.3em; text-indent: 0.3em; }
         .release .big .date { white-space: normal; }
       }
     </style>
@@ -547,15 +530,13 @@
         <div class="hero-lockup" aria-hidden="true">
           <div class="hero-ring">
             <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <path class="ring-glow" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
               <path class="ring-tube" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
               <path class="ring-base" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
               <circle class="mote" cx="21" cy="71" r="2.2" style="animation-duration: 7s; animation-delay: -2s" />
               <circle class="mote" cx="71" cy="21" r="1.8" style="animation-duration: 5.5s; animation-delay: -4s" />
               <circle class="mote" cx="142" cy="27" r="1.7" style="animation-duration: 6.5s; animation-delay: -1s" />
               <circle class="mote" cx="179" cy="71" r="2.4" style="animation-duration: 8s; animation-delay: -5.5s" />
-              <path class="ring-trail" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
-              <path class="ring-flow-blur" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
-              <path class="ring-flow" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
             </svg>
           </div>
           <p class="hero-wordmark">neøn psalms</p>
