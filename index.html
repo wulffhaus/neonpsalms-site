@@ -1,3 +1,49 @@
+      .hero-ring svg { display: block; width: 100%; height: 100%; }
+      .ring-tube {
+        fill: none;
+        stroke: #7c3aed;
+        stroke-width: 8;
+        stroke-linecap: round;
+        opacity: 0.18;
+      }
+      .ring-base {
+        fill: none;
+        stroke: #9a6bff;
+        stroke-width: 3.2;
+        stroke-linecap: round;
+        opacity: 0.92;
+      }
+      .ring-trail {
+        fill: none;
+        stroke: #c4a6ff;
+        stroke-width: 3.2;
+        stroke-linecap: round;
+        opacity: 0.22;
+        stroke-dasharray: 30 70;
+        animation: ring-travel 9s linear infinite;
+        animation-delay: -0.55s;
+      }
+      .ring-flow-blur {
+        fill: none;
+        stroke: #b794ff;
+        stroke-width: 10;
+        stroke-linecap: round;
+        opacity: 0.45;
+        filter: blur(5px);
+        stroke-dasharray: 15 85;
+        animation: ring-travel 9s linear infinite;
+      }
+      .ring-flow {
+        fill: none;
+        stroke: #f2ebff;
+        stroke-width: 3.2;
+        stroke-linecap: round;
+        stroke-dasharray: 15 85;
+        animation: ring-travel 9s linear infinite;
+      }
+      @keyframes ring-travel {
+        to { stroke-dashoffset: -100; }
+      }
 <!doctype html>
 <html lang="en">
   <head>
@@ -461,7 +507,7 @@
 
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .hero-ring::before, .hero-ring::after, .hero-ring img { animation: none; }
+        .ring-trail, .ring-flow-blur, .ring-flow { display: none; }
       }
       @media (max-width: 640px) {
         .tracks { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
@@ -488,7 +534,13 @@
         <div class="hero-scrim" aria-hidden="true"></div>
         <div class="hero-lockup" aria-hidden="true">
           <div class="hero-ring">
-            <img src="/ring-hero.png" alt="" width="1065" height="1030" />
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <path class="ring-tube" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
+              <path class="ring-base" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
+              <path class="ring-trail" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
+              <path class="ring-flow-blur" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
+              <path class="ring-flow" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
+            </svg>
           </div>
           <p class="hero-wordmark">neøn psalms</p>
         </div>
