@@ -107,7 +107,7 @@
         font-size: clamp(1.7rem, 4.9vw, 2.9rem);
         font-weight: 200;
         letter-spacing: 0.42em;
-        text-indent: 0.42em;
+        transform: translateX(0.21em);
         white-space: nowrap;
         color: var(--ink);
         text-shadow: 0 0 22px rgba(3, 2, 6, 0.9), 0 0 46px rgba(3, 2, 6, 0.65), 0 0 24px rgba(196, 166, 255, 0.35);
@@ -189,8 +189,8 @@
         left: 50%;
         transform: translateX(-50%);
         width: min(680px, 94vw);
-        height: 76%;
-        background: radial-gradient(ellipse 50% 50% at 50% 46%, rgba(2, 1, 5, 0.55) 0%, rgba(2, 1, 5, 0.34) 50%, transparent 74%);
+        height: 88%;
+        background: radial-gradient(ellipse 50% 50% at 50% 48%, rgba(2, 1, 5, 0.55) 0%, rgba(2, 1, 5, 0.34) 50%, transparent 74%);
         pointer-events: none;
       }
       .hero-scrim {
@@ -518,7 +518,7 @@
         .hero-actions .btn, .listen-links .btn { width: 100%; justify-content: center; }
         .hero-visual img.hero-bg { height: 68vh; min-height: 430px; object-position: 50% 40%; }
         .hero-ring { width: min(195px, 50vw); }
-        .hero-wordmark { font-size: clamp(1.45rem, 6.8vw, 1.8rem); letter-spacing: 0.3em; text-indent: 0.3em; }
+        .hero-wordmark { font-size: clamp(1.45rem, 6.8vw, 1.8rem); letter-spacing: 0.3em; transform: translateX(0.15em); }
         .release .big .date { white-space: normal; }
       }
     </style>
