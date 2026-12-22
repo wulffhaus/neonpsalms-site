@@ -155,43 +155,26 @@
         0%, 100% { opacity: 0.22; filter: blur(8px); }
         50% { opacity: 0.55; filter: blur(13px); }
       }
-      .window-glow {
+      .window-storm {
         position: absolute;
-        top: 3%;
-        right: 1%;
-        width: 34%;
-        height: 68%;
-        background: radial-gradient(ellipse at center, rgba(190, 205, 255, 0.27) 0%, rgba(160, 180, 255, 0.12) 55%, transparent 75%);
-        filter: blur(10px);
+        top: 2%;
+        right: 0;
+        width: 36%;
+        height: 70%;
+        pointer-events: none;
+      }
+      .window-halo,
+      .window-flash {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
         mix-blend-mode: screen;
-        opacity: 0.25;
-        pointer-events: none;
-        animation: window-flicker 7s ease-in-out infinite;
       }
-      @keyframes window-flicker {
-        0%, 100% { opacity: 0.18; }
-        5% { opacity: 0.5; }
-        8% { opacity: 0.24; }
-        13% { opacity: 0.62; }
-        17% { opacity: 0.3; }
-        25% { opacity: 0.2; }
-        40% { opacity: 0.72; }
-        45% { opacity: 0.38; }
-        51% { opacity: 0.92; }
-        56% { opacity: 0.44; }
-        69% { opacity: 0.22; }
-        83% { opacity: 0.55; }
-        87% { opacity: 0.3; }
-      }
-      .logo-backdrop {
+      .window-bolt {
         position: absolute;
-        top: 8%;
-        left: 50%;
-        transform: translateX(-50%);
-        width: min(820px, 96vw);
-        height: 88%;
-        background: radial-gradient(ellipse 50% 50% at 50% 48%, rgba(2, 1, 5, 0.55) 0%, rgba(2, 1, 5, 0.34) 56%, transparent 82%);
-        pointer-events: none;
+        opacity: 0;
+        overflow: visible;
+        filter: drop-shadow(0 0 8px rgba(190, 215, 255, 0.9));
       }
       .hero-scrim {
         position: absolute;
@@ -508,7 +491,7 @@
 
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .mote, .window-glow { display: none; }
+        .mote, .window-storm { display: none; }
         .ring-base, .ring-glow { animation: none; }
         .ring-glow { opacity: 0.25; }
       }
@@ -536,7 +519,11 @@
           height="1080"
         />
         <div class="hero-scrim" aria-hidden="true"></div>
-        <div class="window-glow" aria-hidden="true"></div>
+        <div class="window-storm" aria-hidden="true">
+          <div class="window-halo"></div>
+          <div class="window-flash"></div>
+          <svg class="window-bolt" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+        </div>
         <div class="logo-backdrop" aria-hidden="true"></div>
         <div class="hero-lockup" aria-hidden="true">
           <div class="hero-ring">
@@ -703,5 +690,97 @@
         <p class="copyright">© 2026 Wulffhaus Press</p>
       </div>
     </footer>
+  <script>
+    (function () {
+      var storm = document.querySelector(".window-storm");
+      if (!storm) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var flash = storm.querySelector(".window-flash");
+      var halo = storm.querySelector(".window-halo");
+      var svg = storm.querySelector(".window-bolt");
+      var FLICKERS = [
+        [
+          { opacity: 0, offset: 0 },
+          { opacity: 0.75, offset: 0.06 },
+          { opacity: 0.2, offset: 0.16 },
+          { opacity: 1, offset: 0.26 },
+          { opacity: 0.35, offset: 0.45 },
+          { opacity: 0, offset: 1 },
+        ],
+        [
+          { opacity: 0, offset: 0 },
+          { opacity: 0.85, offset: 0.1 },
+          { opacity: 0.3, offset: 0.35 },
+          { opacity: 0, offset: 1 },
+        ],
+        [
+          { opacity: 0, offset: 0 },
+          { opacity: 0.6, offset: 0.05 },
+          { opacity: 0.1, offset: 0.12 },
+          { opacity: 0.9, offset: 0.2 },
+          { opacity: 0.15, offset: 0.3 },
+          { opacity: 0.7, offset: 0.38 },
+          { opacity: 0, offset: 1 },
+        ],
+      ];
+      var rand = function (min, max) { return min + Math.random() * (max - min); };
+      function boltPath() {
+        var main = [[rand(40, 60), -5]];
+        var x = main[0][0], y = main[0][1];
+        while (y < 100) { x += rand(-9, 9); y += rand(6, 14); main.push([x, y]); }
+        var toD = function (pts) {
+          return pts.map(function (pt, i) { return (i ? "L" : "M") + pt[0].toFixed(1) + " " + pt[1].toFixed(1); }).join(" ");
+        };
+        var paths = [toD(main)];
+        var branches = Math.random() < 0.5 ? 1 : 2;
+        for (var b = 0; b < branches; b++) {
+          var start = main[Math.floor(rand(2, main.length - 2))];
+          var dir = Math.random() < 0.5 ? -1 : 1;
+          var pts = [start];
+          var bx = start[0], by = start[1];
+          for (var i = 0; i < 4; i++) { bx += dir * rand(4, 10); by += rand(4, 10); pts.push([bx, by]); }
+          paths.push(toD(pts));
+        }
+        return paths;
+      }
+      var visible = true;
+      var lastX = -100;
+      var count = 0;
+      var timer = null;
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; }).observe(storm);
+      }
+      function strike() {
+        if (visible && !document.hidden) {
+          var x = 0;
+          do { x = rand(14, 86); } while (Math.abs(x - lastX) < 16);
+          lastX = x;
+          var y = rand(6, 46);
+          flash.style.background = "radial-gradient(ellipse 55% 45% at " + x + "% " + y + "%, rgba(235,242,255,0.95), rgba(190,210,255,0.45) 45%, transparent 75%)";
+          halo.style.background = "radial-gradient(ellipse 98% 82% at " + x + "% " + y + "%, rgba(205,222,255,0.30), rgba(160,190,240,0.10) 45%, transparent 75%)";
+          var frames = FLICKERS[Math.floor(Math.random() * FLICKERS.length)];
+          var duration = rand(900, 1400);
+          flash.animate(frames, { duration: duration, easing: "ease-out" });
+          halo.animate(frames, { duration: duration, easing: "ease-out" });
+          if (Math.random() < 0.55) {
+            var paths = boltPath();
+            svg.innerHTML = paths.map(function (d, i) {
+              return "<path d="" + d + "" fill="none" stroke="rgba(170,200,255,0.3)" stroke-width="" + (i ? 1.6 : 2.5) + "" stroke-linejoin="round" vector-effect="non-scaling-stroke" />" +
+                "<path d="" + d + "" fill="none" stroke="#f4f8ff" stroke-width="" + (i ? 0.5 : 0.95) + "" stroke-linejoin="round" vector-effect="non-scaling-stroke" />";
+            }).join("");
+            var w = rand(18, 30);
+            svg.style.left = (x - w / 2) + "%";
+            svg.style.width = w + "%";
+            svg.style.top = Math.max(0, y - 6) + "%";
+            svg.style.height = rand(38, 62) + "%";
+            svg.animate(frames.map(function (f) { return { opacity: f.opacity * 0.85, offset: f.offset }; }), { duration: duration * 0.6, easing: "ease-out" });
+          }
+          count++;
+        }
+        timer = setTimeout(strike, count === 1 ? rand(2400, 3200) : rand(4000, 8000));
+      }
+      timer = setTimeout(strike, rand(500, 900));
+    })();
+  </script>
   </body>
 </html>
