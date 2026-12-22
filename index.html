@@ -183,6 +183,16 @@
         83% { opacity: 0.55; }
         87% { opacity: 0.3; }
       }
+      .logo-backdrop {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(680px, 94vw);
+        height: 62%;
+        background: radial-gradient(ellipse 50% 50% at 50% 42%, rgba(2, 1, 5, 0.55) 0%, rgba(2, 1, 5, 0.32) 45%, transparent 72%);
+        pointer-events: none;
+      }
       .hero-scrim {
         position: absolute;
         inset: 0 0 auto 0;
@@ -527,6 +537,7 @@
         />
         <div class="hero-scrim" aria-hidden="true"></div>
         <div class="window-glow" aria-hidden="true"></div>
+        <div class="logo-backdrop" aria-hidden="true"></div>
         <div class="hero-lockup" aria-hidden="true">
           <div class="hero-ring">
             <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
