@@ -97,7 +97,7 @@
       }
       .hero-ring {
         position: relative;
-        width: min(350px, 36vw);
+        width: clamp(240px, 25.6vw, 490px);
         aspect-ratio: 1;
         margin-inline: auto;
       }
@@ -110,15 +110,24 @@
         text-indent: 0.42em;
         white-space: nowrap;
         color: var(--ink);
-        text-shadow: 0 0 24px rgba(196, 166, 255, 0.35);
+        text-shadow: 0 0 22px rgba(3, 2, 6, 0.9), 0 0 46px rgba(3, 2, 6, 0.65), 0 0 24px rgba(196, 166, 255, 0.35);
       }
       .hero-ring::before {
         content: "";
         position: absolute;
-        inset: -18%;
+        inset: -26%;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(168, 110, 255, 0.5) 0%, rgba(124, 58, 237, 0.22) 45%, transparent 70%);
-        filter: blur(18px);
+        background: radial-gradient(circle, rgba(168, 110, 255, 0.85) 0%, rgba(139, 80, 255, 0.42) 42%, transparent 70%);
+        filter: blur(22px);
+        animation: hero-ring-breathe 7s ease-in-out infinite;
+      }
+      .hero-ring::after {
+        content: "";
+        position: absolute;
+        inset: 4%;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(196, 166, 255, 0.5) 0%, rgba(150, 100, 255, 0.18) 55%, transparent 72%);
+        filter: blur(14px);
         animation: hero-ring-breathe 7s ease-in-out infinite;
       }
       .hero-ring img {
@@ -130,12 +139,19 @@
         animation: hero-ring-light 7s ease-in-out infinite;
       }
       @keyframes hero-ring-breathe {
-        0%, 100% { opacity: 0.55; }
+        0%, 100% { opacity: 0.75; }
         50% { opacity: 1; }
       }
       @keyframes hero-ring-light {
-        0%, 100% { filter: brightness(1); }
-        50% { filter: brightness(1.2); }
+        0%, 100% { filter: brightness(1.05); }
+        50% { filter: brightness(1.32); }
+      }
+      .hero-scrim {
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 82%;
+        background: linear-gradient(180deg, rgba(3, 2, 6, 0.38) 0%, rgba(3, 2, 6, 0.32) 48%, rgba(3, 2, 6, 0.14) 78%, transparent 100%);
+        pointer-events: none;
       }
       .hero-visual::after {
         content: "";
@@ -445,14 +461,14 @@
 
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .hero-ring::before, .hero-ring img { animation: none; }
+        .hero-ring::before, .hero-ring::after, .hero-ring img { animation: none; }
       }
       @media (max-width: 640px) {
         .tracks { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
         .tracks li { padding: 0.88rem 0.25rem; }
         .hero-actions .btn, .listen-links .btn { width: 100%; justify-content: center; }
         .hero-visual img.hero-bg { height: 68vh; min-height: 430px; object-position: 50% 40%; }
-        .hero-ring { width: min(230px, 56vw); }
+        .hero-ring { width: min(260px, 66vw); }
         .release .big .date { white-space: normal; }
       }
     </style>
@@ -469,9 +485,10 @@
           width="1920"
           height="1080"
         />
+        <div class="hero-scrim" aria-hidden="true"></div>
         <div class="hero-lockup" aria-hidden="true">
           <div class="hero-ring">
-            <img src="/favicon.png" alt="" width="512" height="512" />
+            <img src="/ring-hero.png" alt="" width="1065" height="1030" />
           </div>
           <p class="hero-wordmark">neøn psalms</p>
         </div>
