@@ -112,7 +112,10 @@
         color: var(--ink);
         text-shadow: 0 0 18px rgba(2, 1, 5, 0.95), 0 0 34px rgba(2, 1, 5, 0.9), 0 0 62px rgba(2, 1, 5, 0.75), 0 0 24px rgba(196, 166, 255, 0.35);
       }
-      .hero-ring svg { display: block; width: 100%; height: 100%; }
+      .hero-ring svg { display: block; width: 100%; height: 100%; overflow: visible; }
+      .blur-halo { filter: blur(18px); }
+      .blur-glow { filter: blur(11px); }
+      .fx-spacer { fill: #ffffff; opacity: 0; stroke: none; }
       .ring-tube {
         fill: none;
         stroke: #7c3aed;
@@ -148,7 +151,6 @@
         stroke-width: 24;
         stroke-linecap: round;
         opacity: 0.14;
-        filter: blur(18px);
         animation: halo-breathe 6s ease-in-out infinite;
       }
       @keyframes halo-breathe {
@@ -161,12 +163,11 @@
         stroke-width: 14;
         stroke-linecap: round;
         opacity: 0.5;
-        filter: blur(11px);
         animation: glow-breathe 6s ease-in-out infinite;
       }
       @keyframes glow-breathe {
-        0%, 100% { opacity: 0.38; filter: blur(10px); }
-        50% { opacity: 0.78; filter: blur(16px); }
+        0%, 100% { opacity: 0.38; }
+        50% { opacity: 0.78; }
       }
       .window-storm {
         position: absolute;
@@ -560,8 +561,8 @@
         <div class="hero-lockup" aria-hidden="true">
           <div class="hero-ring">
             <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-              <path class="ring-halo" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
-              <path class="ring-glow" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
+              <g class="blur-halo"><rect class="fx-spacer" x="-60" y="-60" width="320" height="320" /><path class="ring-halo" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" /></g>
+              <g class="blur-glow"><rect class="fx-spacer" x="-60" y="-60" width="320" height="320" /><path class="ring-glow" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" /></g>
               <path class="ring-tube" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
               <path class="ring-base" pathLength="100" d="M 81.1 181.8 A 84 84 0 1 1 118.9 181.8" />
               <circle class="mote" cx="21" cy="71" r="2.2" style="animation-duration: 7s; animation-delay: -2s" />
