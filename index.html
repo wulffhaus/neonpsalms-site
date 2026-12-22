@@ -163,12 +163,30 @@
         height: 70%;
         pointer-events: none;
       }
-      .window-halo,
-      .window-flash {
+      .window-halo {
         position: absolute;
         inset: 0;
         opacity: 0;
         mix-blend-mode: screen;
+      }
+      .window-flash {
+        position: absolute;
+        width: 277.78%;
+        height: 142.86%;
+        right: 0;
+        top: -2.86%;
+        opacity: 0;
+        mix-blend-mode: screen;
+      }
+      .window-flash img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 38%;
+        filter: brightness(2.55) contrast(1.15) saturate(0.5) hue-rotate(8deg);
+      }
+      @media (max-width: 640px) {
+        .window-flash img { object-position: 50% 40%; }
       }
       .window-bolt {
         position: absolute;
@@ -521,7 +539,7 @@
         <div class="hero-scrim" aria-hidden="true"></div>
         <div class="window-storm" aria-hidden="true">
           <div class="window-halo"></div>
-          <div class="window-flash"></div>
+          <div class="window-flash"><img alt="" /></div>
           <svg class="window-bolt" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
         </div>
         <div class="logo-backdrop" aria-hidden="true"></div>
@@ -698,6 +716,9 @@
       var flash = storm.querySelector(".window-flash");
       var halo = storm.querySelector(".window-halo");
       var svg = storm.querySelector(".window-bolt");
+      var heroImg = document.querySelector(".hero-bg");
+      var flashImg = flash.querySelector("img");
+      if (heroImg && flashImg) flashImg.src = heroImg.src;
       var FLICKERS = [
         [
           { opacity: 0, offset: 0 },
@@ -756,7 +777,11 @@
           do { x = rand(14, 86); } while (Math.abs(x - lastX) < 16);
           lastX = x;
           var y = rand(6, 46);
-          flash.style.background = "radial-gradient(ellipse 55% 45% at " + x + "% " + y + "%, rgba(235,242,255,0.95), rgba(190,210,255,0.45) 45%, transparent 75%)";
+          var hx = 64 + 0.36 * x;
+          var hy = 2 + 0.70 * y;
+          var mask = "radial-gradient(ellipse " + rand(20, 28) + "% " + rand(26, 38) + "% at " + hx + "% " + hy + "%, #000 0%, rgba(0,0,0,0.6) 40%, transparent 75%)";
+          flash.style.maskImage = mask;
+          flash.style.webkitMaskImage = mask;
           halo.style.background = "radial-gradient(ellipse 98% 82% at " + x + "% " + y + "%, rgba(205,222,255,0.30), rgba(160,190,240,0.10) 45%, transparent 75%)";
           var frames = FLICKERS[Math.floor(Math.random() * FLICKERS.length)];
           var duration = rand(900, 1400);
@@ -777,9 +802,9 @@
           }
           count++;
         }
-        timer = setTimeout(strike, count === 1 ? rand(2400, 3200) : rand(4000, 8000));
+        timer = setTimeout(strike, count === 1 ? rand(3000, 6000) : rand(20000, 45000));
       }
-      timer = setTimeout(strike, rand(500, 900));
+      timer = setTimeout(strike, rand(1200, 2500));
     })();
   </script>
   </body>
